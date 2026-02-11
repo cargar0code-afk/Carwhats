@@ -1,0 +1,14 @@
+2026/02/09-15:49:00.379 392c Reusing MANIFEST C:\laragon\www\Whatsapp\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
+2026/02/09-15:49:00.400 392c Recovering log #12
+2026/02/09-15:49:00.405 392c Reusing old log C:\laragon\www\Whatsapp\.wwebjs_auth\session\Default\Local Storage\leveldb/000012.log 
+2026/02/09-15:51:03.949 392c Level-0 table #16: started
+2026/02/09-15:51:04.014 392c Level-0 table #16: 15039 bytes OK
+2026/02/09-15:51:04.019 392c Delete type=0 #12
+2026/02/09-15:51:04.023 392c Compacting 4@0 + 0@1 files
+2026/02/09-15:51:04.033 392c Generated table #17@0: 211 keys, 12385 bytes
+2026/02/09-15:51:04.034 392c Compacted 4@0 + 0@1 files => 12385 bytes
+2026/02/09-15:51:04.035 392c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/02/09-15:51:04.040 392c Delete type=2 #7
+2026/02/09-15:51:04.040 392c Delete type=2 #9
+2026/02/09-15:51:04.041 392c Delete type=2 #13
+2026/02/09-15:51:04.041 392c Delete type=2 #16

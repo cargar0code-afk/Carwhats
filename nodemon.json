@@ -1,0 +1,18 @@
+{
+    "watch": [
+        "src"
+    ],
+    "ext": "ts,json",
+    "ignore": [
+        "src/**/*.test.ts",
+        "src/**/*.spec.ts",
+        ".git",
+        "node_modules",
+        ".wwebjs_auth",
+        ".wwebjs_auth/**",
+        "webhook-config.json",
+        "logs",
+        "*.log"
+    ],
+    "exec": "ts-node src/server.ts"
+}

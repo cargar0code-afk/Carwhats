@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp QR Code - Conectar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .qr-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #qrCode {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #25D366;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .status {
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .status.loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status.ready {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.authenticated {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .instructions {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            color: #1976D2;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .success-subtitle {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">📱</div>
+        <h1>Conectar WhatsApp</h1>
+        <p class="subtitle">Escanea el código QR para vincular tu cuenta</p>
+
+        <div id="statusContainer"></div>
+
+        <div class="qr-container" id="qrContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p style="color: #666;">Generando código QR...</p>
+            </div>
+        </div>
+
+        <!-- Webhook Configuration Section -->
+        <div class="bg-gray-800 rounded-lg p-6 shadow-lg mb-8 max-w-md w-full" style="text-align: left;">
+            <h2
+                style="color: #9f7aea; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center;">
+                Configuración de Webhook (N8N)
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                    <label for="webhookUrl"
+                        style="display: block; font-size: 0.875rem; font-weight: 500; color: #cbd5e0; margin-bottom: 0.5rem;">
+                        N8N Webhook URL (POST)
+                    </label>
+                    <input type="url" id="webhookUrl"
+                        style="width: 100%; background-color: #4a5568; border: 1px solid #718096; border-radius: 0.375rem; padding: 0.5rem 1rem; color: white; outline: none; transition: all 0.2s;"
+                        placeholder="https://tudominio.com/webhook/test">
+                    <p style="font-size: 0.75rem; color: #a0aec0; margin-top: 0.25rem;">
+                        Los mensajes recibidos se reenviarán automáticamente a este webhook de N8N.
+                    </p>
+                </div>
+                <button onclick="saveWebhookConfig()" class="btn"
+                    style="width: 100%; display: flex; justify-content: center; align-items: center;">
+                    Guardar Configuración
+                </button>
+                <div id="configStatus" style="text-align: center; font-size: 0.875rem; display: none;"></div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Instrucciones</h3>
+            <ol>
+                <li>Abre <strong>WhatsApp</strong> en tu teléfono</li>
+                <li>Ve a <strong>Configuración</strong> → <strong>Dispositivos vinculados</strong></li>
+                <li>Toca <strong>Vincular un dispositivo</strong></li>
+                <li>Apunta tu teléfono a esta pantalla para escanear el código</li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            WhatsApp Web API Integration • Puerto 3000
+        </div>
+    </div>
+
+    <script>
+        // Webhook Configuration Functions
+        async function loadWebhookConfig() {
+            try {
+                const response = await fetch('/api/config/webhook');
+                const data = await response.json();
+                if (data.webhookUrl) {
+                    document.getElementById('webhookUrl').value = data.webhookUrl;
+                }
+            } catch (error) {
+                console.error('Error loading webhook config:', error);
+            }
+        }
+
+        async function saveWebhookConfig() {
+            const webhookUrl = document.getElementById('webhookUrl').value;
+            const statusDiv = document.getElementById('configStatus');
+
+            if (!webhookUrl) {
+                showConfigStatus('Please enter a valid URL', '#fc8181'); // red-400
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/config/webhook', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ webhookUrl }),
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showConfigStatus('Configuration saved successfully!', '#68d391'); // green-400
+                } else {
+                    showConfigStatus('Failed to save configuration', '#fc8181');
+                }
+            } catch (error) {
+                console.error('Error saving webhook config:', error);
+                showConfigStatus('Error saving configuration', '#fc8181');
+            }
+        }
+
+        function showConfigStatus(message, color) {
+            const statusDiv = document.getElementById('configStatus');
+            statusDiv.textContent = message;
+            statusDiv.style.color = color;
+            statusDiv.style.marginTop = '0.5rem';
+            statusDiv.style.display = 'block';
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Load config on startup
+        document.addEventListener('DOMContentLoaded', loadWebhookConfig);
+
+        let checkInterval;
+
+        async function checkQRCode() {
+            try {
+                const response = await fetch('/api/qr-status');
+                const data = await response.json();
+
+                const statusContainer = document.getElementById('statusContainer');
+                const qrContainer = document.getElementById('qrContainer');
+
+                if (data.authenticated) {
+                    // Authenticated
+                    clearInterval(checkInterval);
+                    statusContainer.innerHTML = '<div class="status authenticated">✅ Autenticado correctamente</div>';
+                    qrContainer.innerHTML = `
+                        <div class="success-icon">✅</div>
+                        <div class="success-message">¡Conectado!</div>
+                        <div class="success-subtitle">Tu WhatsApp está vinculado correctamente</div>
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <button class="btn" onclick="window.location.href='/'">Ir al Dashboard</button>
+                            <button class="btn" style="background: #e53e3e;" onclick="logout()">Cerrar Sesión</button>
+                        </div>
+                    `;
+                } else if (data.qrCode) {
+                    // QR Code available
+                    statusContainer.innerHTML = '<div class="status ready">📱 Escanea el código QR</div>';
+                    qrContainer.innerHTML = `<img id="qrCode" src="${data.qrCode}" alt="QR Code">`;
+                } else {
+                    // Loading
+                    statusContainer.innerHTML = '<div class="status loading">⏳ Generando código QR...</div>';
+                }
+            } catch (error) {
+                console.error('Error checking QR status:', error);
+            }
+        }
+
+        // Check immediately
+        checkQRCode();
+
+        // Check every 2 seconds
+        checkInterval = setInterval(checkQRCode, 2000);
+
+        async function logout() {
+            if (!confirm('¿Estás seguro de que deseas cerrar la sesión? Tendrás que escanear el código QR nuevamente.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                const data = await response.json();
+
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Error al cerrar sesión');
+                }
+            } catch (error) {
+                console.error('Error logging out:', error);
+                alert('Error de conexión al cerrar sesión');
+            }
+        }
+    </script>
+</body>
+
+</html>

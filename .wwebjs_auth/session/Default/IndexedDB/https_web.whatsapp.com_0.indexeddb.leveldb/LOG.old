@@ -1,0 +1,14 @@
+2026/02/09-08:59:18.037 15f8 Reusing MANIFEST C:\laragon\www\Whatsapp\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/09-08:59:18.040 15f8 Recovering log #365
+2026/02/09-08:59:18.206 15f8 Reusing old log C:\laragon\www\Whatsapp\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000365.log 
+2026/02/09-09:06:23.711 15f8 Level-0 table #371: started
+2026/02/09-09:06:23.762 15f8 Level-0 table #371: 1246325 bytes OK
+2026/02/09-09:06:23.768 15f8 Delete type=0 #365
+2026/02/09-09:08:32.962 15f8 Compacting 1@1 + 2@2 files
+2026/02/09-09:08:33.138 15f8 Generated table #372@1: 56883 keys, 2230183 bytes
+2026/02/09-09:08:33.166 15f8 Generated table #373@1: 3226 keys, 204497 bytes
+2026/02/09-09:08:33.167 15f8 Compacted 1@1 + 2@2 files => 2434680 bytes
+2026/02/09-09:08:33.170 15f8 compacted to: files[ 0 0 2 0 0 0 0 ]
+2026/02/09-09:08:33.171 15f8 Delete type=2 #367
+2026/02/09-09:08:33.171 15f8 Delete type=2 #368
+2026/02/09-09:08:33.171 15f8 Delete type=2 #371
